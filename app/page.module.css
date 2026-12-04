@@ -53,7 +53,7 @@
 
 .name {
   margin: 0;
-  font-size: clamp(4rem, 9.5vw, 8.25rem);
+  font-size: clamp(4rem, 5.5vw, 5.25rem);
   line-height: 1;
   letter-spacing: -0.065em;
 }
@@ -92,6 +92,7 @@
 
 .work {
   border-top: 1px solid var(--line-strong);
+  scroll-margin-top: 2rem;
 }
 
 .sectionHeading {
@@ -151,7 +152,27 @@
 
 .projectLink {
   display: inline-block;
+  min-height: 2.75rem;
   margin-top: 1.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.projectLink:hover {
+  color: var(--paper);
+}
+
+.projectLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
 }
 
 .researchFigure,
@@ -183,11 +204,13 @@
   border-bottom: 1px solid var(--line-strong);
 }
 
-.productFigure {
+.productFigure,
+.communityFigure {
   margin-bottom: 1.75rem;
 }
 
-.productProject {
+.productProject,
+.communityProject {
   min-width: 0;
 }
 
@@ -196,14 +219,6 @@
   font-size: clamp(2rem, 3vw, 2.5rem);
   line-height: 1.2;
   letter-spacing: -0.035em;
-}
-
-.communityProject {
-  padding-top: 2rem;
-}
-
-.communityFigure {
-  margin-top: 1.5rem;
 }
 
 .communityImage {

@@ -9,7 +9,6 @@ import styles from "./styles/SiteNavigation.module.css";
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/projects", label: "Projects" },
   { href: "/#experience", label: "Experience" },
   { href: "/research", label: "Research" },
 ];
@@ -33,7 +32,7 @@ function getServerIsLight() {
 
 export default function SiteNavigation() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const hasPlainHeader = pathname === "/" || pathname.replace(/\/$/, "") === "/research";
   const isLight = useSyncExternalStore(
     subscribeToTheme,
     getIsLight,
@@ -67,7 +66,7 @@ export default function SiteNavigation() {
   };
 
   return (
-    <header className={`${styles.siteHeader} ${isHome ? styles.homeHeader : ""}`}>
+    <header className={`${styles.siteHeader} ${hasPlainHeader ? styles.plainHeader : ""}`}>
       <nav className={styles.siteNav} aria-label="Main navigation">
         <Link className={styles.siteName} href="/">
           <span className={styles.brandMark} aria-hidden="true">
@@ -95,7 +94,7 @@ export default function SiteNavigation() {
               >
                 {link.label}
 
-                {active && !isHome && (
+                {active && !hasPlainHeader && (
                   <motion.span
                     className={styles.navMarker}
                     layoutId="active-navigation"
@@ -108,7 +107,7 @@ export default function SiteNavigation() {
 
           <a
             className={styles.resumeLink}
-            href="/Darwin_Liao_Resume.pdf"
+            href="/Resume_Darwin.pdf"
           >
             Résumé
           </a>

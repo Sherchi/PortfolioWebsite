@@ -11,7 +11,7 @@ export default function Template({
   const reduceMotion = useReducedMotion();
   const pathname = usePathname();
 
-  if (pathname === "/") {
+  if (pathname === "/" || pathname.replace(/\/$/, "") === "/research") {
     return <>{children}</>;
   }
 

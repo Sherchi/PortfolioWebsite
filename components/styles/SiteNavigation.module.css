@@ -123,15 +123,15 @@
   .navLink { padding: 0.5rem 0.58rem; font-size: 0.7rem; }
 }
 
-/* A plain header for the landing page. */
-.homeHeader {
+/* Shared plain header for the landing and research pages. */
+.plainHeader {
   position: relative;
   top: 0;
   padding-inline: 1.5rem;
   pointer-events: auto;
 }
 
-.homeHeader .siteNav {
+.plainHeader .siteNav {
   position: relative;
   gap: 1.5rem;
   border: 0;
@@ -143,26 +143,26 @@
   backdrop-filter: none;
 }
 
-.homeHeader .brandMark {
+.plainHeader .brandMark {
   display: none;
 }
 
-.homeHeader .siteName {
+.plainHeader .siteName {
   font-size: 1rem;
 }
 
-.homeHeader .siteNameText {
+.plainHeader .siteNameText {
   display: block;
 }
 
-.homeHeader .navLinks {
+.plainHeader .navLinks {
   flex-wrap: wrap;
   gap: 0.4rem 1.4rem;
   overflow: visible;
 }
 
-.homeHeader .navLink,
-.homeHeader .resumeLink {
+.plainHeader .navLink,
+.plainHeader .resumeLink {
   margin: 0;
   border: 0;
   border-radius: 0;
@@ -175,15 +175,15 @@
   transition: none;
 }
 
-.homeHeader .navLink:hover,
-.homeHeader .navLinkActive,
-.homeHeader .resumeLink:hover {
+.plainHeader .navLink:hover,
+.plainHeader .navLinkActive,
+.plainHeader .resumeLink:hover {
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 0.4em;
 }
 
-.homeHeader .themeToggle {
+.plainHeader .themeToggle {
   width: 2.25rem;
   height: 2.25rem;
   border: 0;
@@ -193,33 +193,33 @@
   transition: none;
 }
 
-.homeHeader .themeToggle:hover {
+.plainHeader .themeToggle:hover {
   color: var(--accent);
 }
 
-.homeHeader a:focus-visible,
-.homeHeader button:focus-visible {
+.plainHeader a:focus-visible,
+.plainHeader button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 5px;
 }
 
 @media (max-width: 760px) {
-  .homeHeader {
+  .plainHeader {
     padding-inline: 1rem;
   }
 
-  .homeHeader .siteNav {
+  .plainHeader .siteNav {
     align-items: flex-start;
     flex-direction: column;
     gap: 0.6rem;
     padding-block: 1rem 0.65rem;
   }
 
-  .homeHeader .navLinks {
+  .plainHeader .navLinks {
     gap: 0.25rem 0.75rem;
   }
 
-  .homeHeader .themeToggle {
+  .plainHeader .themeToggle {
     position: absolute;
     top: 0.7rem;
     right: 0;

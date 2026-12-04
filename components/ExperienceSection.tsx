@@ -1,44 +1,23 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
-import Link from "next/link";
+import { useId } from "react";
 import type { ExperienceEntry } from "@/data/experience";
+import { updateDetailHash, useDetailHash } from "@/hooks/useDetailHash";
 import DetailDialog from "./DetailDialog";
+import ExperienceDetails from "./ExperienceDetails";
 import styles from "./styles/ExperienceSection.module.css";
 
 export default function ExperienceSection({ items }: { items: ExperienceEntry[] }) {
-  const [activeId, setActiveId] = useState<string | null>(null);
+  const hash = useDetailHash();
   const dialogId = useId();
-  const selected = items.find((item) => item.id === activeId);
-
-  useEffect(() => {
-    const syncFromLocation = () => {
-      const match = items.find(
-        (item) => window.location.hash === "#experience-" + item.id,
-      );
-      setActiveId(match?.id ?? null);
-    };
-
-    syncFromLocation();
-    window.addEventListener("hashchange", syncFromLocation);
-    window.addEventListener("popstate", syncFromLocation);
-    return () => {
-      window.removeEventListener("hashchange", syncFromLocation);
-      window.removeEventListener("popstate", syncFromLocation);
-    };
-  }, [items]);
+  const selected = items.find((item) => hash === "#experience-" + item.id);
 
   const openDetails = (id: string) => {
-    const hash = "#experience-" + id;
-    if (window.location.hash !== hash) {
-      window.history.pushState(window.history.state, "", hash);
-    }
-    setActiveId(id);
+    updateDetailHash("#experience-" + id);
   };
 
   const closeDetails = () => {
-    window.history.replaceState(window.history.state, "", "#experience");
-    setActiveId(null);
+    updateDetailHash("#experience", true);
   };
 
   return (
@@ -74,7 +53,7 @@ export default function ExperienceSection({ items }: { items: ExperienceEntry[] 
               onClick={() => openDetails(item.id)}
               aria-haspopup="dialog"
               aria-controls={dialogId}
-              aria-expanded={activeId === item.id}
+              aria-expanded={selected?.id === item.id}
               aria-label={"See more about my work at " + item.organization}
             >
               See more
@@ -89,34 +68,9 @@ export default function ExperienceSection({ items }: { items: ExperienceEntry[] 
         onClose={closeDetails}
         title={selected?.organization ?? "Experience"}
         eyebrow="Experience"
+        size="wide"
       >
-        {selected && (
-          <>
-            <h3 className={styles.detailRole}>{selected.role}</h3>
-            <p className={styles.detailMeta}>
-              {selected.period} · {selected.location}
-            </p>
-            <p className={styles.detailSummary}>{selected.summary}</p>
-
-            <h3 className={styles.detailHeading}>My contributions</h3>
-            <ul className={styles.contributions}>
-              {selected.contributions.map((contribution) => (
-                <li key={contribution}>{contribution}</li>
-              ))}
-            </ul>
-
-            <dl className={styles.technologies}>
-              <dt>Technologies and areas</dt>
-              <dd>{selected.technologies}</dd>
-            </dl>
-
-            {selected.id === "western" && (
-              <Link className={styles.researchLink} href="/research">
-                Research and publications
-              </Link>
-            )}
-          </>
-        )}
+        {selected && <ExperienceDetails entry={selected} idPrefix={dialogId} />}
       </DetailDialog>
     </section>
   );

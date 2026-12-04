@@ -9,6 +9,7 @@ type DetailDialogProps = {
   onClose: () => void;
   title: string;
   eyebrow?: string;
+  size?: "default" | "wide";
   children: ReactNode;
 };
 
@@ -23,6 +24,7 @@ export default function DetailDialog({
   onClose,
   title,
   eyebrow,
+  size = "default",
   children,
 }: DetailDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -63,6 +65,7 @@ export default function DetailDialog({
       id={id}
       ref={dialogRef}
       className={styles.dialog}
+      data-size={size}
       aria-labelledby={titleId}
       onCancel={(event) => {
         event.preventDefault();
