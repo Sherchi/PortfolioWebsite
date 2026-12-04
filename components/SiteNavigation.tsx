@@ -3,30 +3,53 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { MoonIcon, SunIcon } from "@/components/icons/ThemeIcons";
 import styles from "./styles/SiteNavigation.module.css";
 
 const links = [
   { href: "/", label: "Home" },
   { href: "/projects", label: "Projects" },
-  { href: "/experience", label: "Experience" },
+  { href: "/#experience", label: "Experience" },
   { href: "/research", label: "Research" },
 ];
 
+function subscribeToTheme(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  return () => observer.disconnect();
+}
+
+function getIsLight() {
+  return document.documentElement.getAttribute("data-theme") !== "dark";
+}
+
+function getServerIsLight() {
+  return true;
+}
+
 export default function SiteNavigation() {
   const pathname = usePathname();
-  const [isLight, setIsLight] = useState(true);
+  const isHome = pathname === "/";
+  const isLight = useSyncExternalStore(
+    subscribeToTheme,
+    getIsLight,
+    getServerIsLight,
+  );
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    const currentTheme =
-      savedTheme === "light" || savedTheme === "dark"
-        ? savedTheme
-        : "light";
-
-    document.documentElement.setAttribute("data-theme", currentTheme);
-    setIsLight(currentTheme === "light");
+    try {
+      const savedTheme = localStorage.getItem("theme");
+      document.documentElement.setAttribute(
+        "data-theme",
+        savedTheme === "dark" ? "dark" : "light",
+      );
+    } catch {
+      // Keep the default theme when browser storage is unavailable.
+    }
   }, []);
 
   const handleToggle = () => {
@@ -36,13 +59,16 @@ export default function SiteNavigation() {
     const nextTheme = currentTheme === "light" ? "dark" : "light";
 
     document.documentElement.setAttribute("data-theme", nextTheme);
-    localStorage.setItem("theme", nextTheme);
-    setIsLight(nextTheme === "light");
+    try {
+      localStorage.setItem("theme", nextTheme);
+    } catch {
+      // The toggle still works when a browser blocks preference storage.
+    }
   };
 
   return (
-    <header className={styles.siteHeader}>
-      <nav className={styles.siteNav}>
+    <header className={`${styles.siteHeader} ${isHome ? styles.homeHeader : ""}`}>
+      <nav className={styles.siteNav} aria-label="Main navigation">
         <Link className={styles.siteName} href="/">
           <span className={styles.brandMark} aria-hidden="true">
             DL
@@ -53,9 +79,10 @@ export default function SiteNavigation() {
         <div className={styles.navLinks}>
           {links.map((link) => {
             const active =
-              link.href === "/"
+              !link.href.includes("#") &&
+              (link.href === "/"
                 ? pathname === "/"
-                : pathname.startsWith(link.href);
+                : pathname.startsWith(link.href));
 
             return (
               <Link
@@ -64,10 +91,11 @@ export default function SiteNavigation() {
                 }`}
                 href={link.href}
                 key={link.href}
+                aria-current={active ? "page" : undefined}
               >
                 {link.label}
 
-                {active && (
+                {active && !isHome && (
                   <motion.span
                     className={styles.navMarker}
                     layoutId="active-navigation"

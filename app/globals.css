@@ -101,3 +101,33 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* The landing page has its own flat palette; other routes keep their theme. */
+html:has(main[data-landing-page]) {
+  min-width: 0;
+  --background: #171918;
+  --foreground: #eeeee7;
+  --paper: #eeeee7;
+  --body: #c8cbc3;
+  --muted: #a4aaa1;
+  --line: #353b35;
+  --line-strong: #51594f;
+  --accent: #aec8ab;
+  --accent-contrast: #171918;
+}
+
+html[data-theme="light"]:has(main[data-landing-page]) {
+  --background: #f7f5ef;
+  --foreground: #252923;
+  --paper: #252923;
+  --body: #484e45;
+  --muted: #62695e;
+  --line: #dedfd5;
+  --line-strong: #b7beaf;
+  --accent: #355c40;
+  --accent-contrast: #ffffff;
+}
+
+body:has(main[data-landing-page]) {
+  background-image: none;
+}

@@ -122,3 +122,106 @@
   .brandMark, .themeToggle { width: 2rem; height: 2rem; flex-basis: 2rem; }
   .navLink { padding: 0.5rem 0.58rem; font-size: 0.7rem; }
 }
+
+/* A plain header for the landing page. */
+.homeHeader {
+  position: relative;
+  top: 0;
+  padding-inline: 1.5rem;
+  pointer-events: auto;
+}
+
+.homeHeader .siteNav {
+  position: relative;
+  gap: 1.5rem;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 1.15rem 0;
+  backdrop-filter: none;
+}
+
+.homeHeader .brandMark {
+  display: none;
+}
+
+.homeHeader .siteName {
+  font-size: 1rem;
+}
+
+.homeHeader .siteNameText {
+  display: block;
+}
+
+.homeHeader .navLinks {
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  overflow: visible;
+}
+
+.homeHeader .navLink,
+.homeHeader .resumeLink {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.5rem 0;
+  color: var(--body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  transition: none;
+}
+
+.homeHeader .navLink:hover,
+.homeHeader .navLinkActive,
+.homeHeader .resumeLink:hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+}
+
+.homeHeader .themeToggle {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--body);
+  transition: none;
+}
+
+.homeHeader .themeToggle:hover {
+  color: var(--accent);
+}
+
+.homeHeader a:focus-visible,
+.homeHeader button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+@media (max-width: 760px) {
+  .homeHeader {
+    padding-inline: 1rem;
+  }
+
+  .homeHeader .siteNav {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-block: 1rem 0.65rem;
+  }
+
+  .homeHeader .navLinks {
+    gap: 0.25rem 0.75rem;
+  }
+
+  .homeHeader .themeToggle {
+    position: absolute;
+    top: 0.7rem;
+    right: 0;
+  }
+}
