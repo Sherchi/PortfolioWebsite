@@ -1,0 +1,126 @@
+.section {
+  min-width: 0;
+  margin-top: 2.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.heading {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.controls button {
+  min-height: 2.75rem;
+  padding: 0.4rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.8125rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  color: var(--paper);
+}
+
+.controls button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.viewport {
+  max-width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: conveyor 90s linear infinite;
+}
+
+.list {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2.5rem;
+  margin: 0;
+  padding: 0.4rem 2.5rem 0.4rem 0;
+  color: var(--body);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  list-style: none;
+}
+
+.list li {
+  white-space: nowrap;
+}
+
+.section[data-paused="true"] .track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .viewport:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+.section[data-expanded="true"] .viewport {
+  overflow: visible;
+  mask-image: none;
+}
+
+.section[data-expanded="true"] .track {
+  display: block;
+  width: auto;
+  animation: none;
+}
+
+.section[data-expanded="true"] .list {
+  flex-wrap: wrap;
+  gap: 0.65rem 1.75rem;
+  padding: 0;
+}
+
+.section[data-expanded="true"] .duplicate {
+  display: none;
+}
+
+@keyframes conveyor {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 540px) {
+  .section { margin-top: 2rem; }
+  .list { font-size: 0.9375rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .controls { display: none; }
+  .viewport { overflow: visible; mask-image: none; }
+  .track { display: block; width: auto; animation: none; }
+  .list { flex-wrap: wrap; gap: 0.65rem 1.75rem; padding: 0; }
+  .duplicate { display: none; }
+}

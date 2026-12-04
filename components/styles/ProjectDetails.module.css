@@ -1,0 +1,58 @@
+.role {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.summary {
+  margin-top: 1rem;
+  color: var(--body);
+}
+
+.figure {
+  margin: 1.5rem 0 0;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.section {
+  margin-top: 1.75rem;
+}
+
+.heading {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.description {
+  margin-top: 0.75rem;
+  color: var(--body);
+}
+
+.list {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding-left: 1.25rem;
+  color: var(--body);
+  list-style: disc;
+}
+
+.technologies {
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.technologies dt {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.technologies dd {
+  margin-top: 0.5rem;
+  color: var(--body);
+}

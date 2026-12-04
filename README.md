@@ -1,8 +1,9 @@
 # Darwin Liao — Portfolio
 
-Complete Next.js portfolio source, including the landing-page redesign and the
-Experience section update. All original routes, images, résumé files, thesis PDF,
-configuration files, and the dependency lockfile are included.
+Complete Next.js portfolio source with Projects and Experience on the landing
+page and a separate Research page. Includes the matching home and research
+designs, project and experience detail popups, images, résumé files, thesis PDF,
+configuration files, and the dependency lockfile.
 
 ## Run locally
 
@@ -48,13 +49,33 @@ an internet connection. Dependency installation also requires npm registry acces
   links, and three distinct project presentations using the existing images.
 - Landing-page cards, skill bubbles, hover lifts, and entrance animations removed.
 - Responsive light and dark themes, with the selected theme saved in the browser.
+- Light-mode backgrounds are blended 10% toward black; dark-mode backgrounds are
+  blended 10% toward white. Borders and muted text are adjusted to suit the palette.
+- A scrolling technology list sits below the home introduction. It supports
+  pausing, a View all layout, and a static list for reduced-motion preferences.
 - Experience summaries on the landing page, with a See more dialog for each role.
+- Expanded Experience popups with role background, individual problem/contribution/
+  result sections and explanations of how each technology was used.
+- Experience popups use a wider desktop layout and a complete technology list
+  below the introduction. Their opening statistics strip has been removed.
+- Western's entry includes CS3388 (Computer Graphics I) and CS3305 (Operating
+  Systems) teaching assistantships alongside the graduate-research work.
+- Intellijoint VIEW's About my contribution and Project Lumi's About the project
+  buttons open project-specific popups using the same reusable dialog.
 - Reusable `DetailDialog` component with arbitrary detail content, keyboard focus
   handling, Escape and backdrop dismissal, and scroll restoration.
 - Shareable experience URLs: `/#experience-western`,
   `/#experience-intellijoint`, and `/#experience-ge`.
-- Experience navigation points to `/#experience`. The original `/experience/`,
-  `/projects/`, and `/research/` routes remain available.
+- Shareable project URLs: `/#project-intellijoint` and `/#project-lumi`.
+- Navigation includes Home, Experience (`/#experience`), Research
+  (`/research/`), and Résumé. Projects are directly on the landing page.
+- The Research page shares the home page's plain header, flat light/dark palette,
+  serif headings, open layouts, and text links.
+- Research includes the master's thesis, the CASCON and CSNet conference papers,
+  and the undergraduate university-information RAG system.
+- Project and experience popups share URL state, including Back/Forward and
+  refresh behavior. Close, Escape, and backdrop clicks dismiss the active popup.
+- Removed duplicate files left by earlier partial updates.
 - Theme-toggle lint error corrected; preference storage being blocked no longer
   prevents toggling the theme.
 - Type-check, clean, and Webpack development commands, plus a production preview
@@ -66,12 +87,20 @@ an internet connection. Dependency installation also requires npm registry acces
 | --- | --- |
 | Landing-page content and project previews | `app/page.tsx` |
 | Landing-page layout | `app/page.module.css` |
+| Scrolling technology inventory | `data/technologies.ts` |
+| Technology strip and its controls | `components/TechnologyConveyor.tsx` |
 | Shared experience content | `data/experience.ts` |
 | Experience summaries and popup content | `components/ExperienceSection.tsx` |
+| Detailed experience rendering | `components/ExperienceDetails.tsx` |
+| Project popup content | `data/projectDetails.ts` |
+| Project popup buttons and rendering | `components/ProjectDetails.tsx` |
 | Reusable popup behavior | `components/DetailDialog.tsx` |
+| Shared popup URL state | `hooks/useDetailHash.ts` |
 | Navigation and theme toggle | `components/SiteNavigation.tsx` |
 | Theme colors and shared base styles | `app/globals.css` |
-| Projects and research pages | `app/projects/page.tsx`, `app/research/page.tsx` |
+| Research page | `app/research/page.tsx` |
+| Research layout | `app/research/page.module.css` |
+| Thesis, paper, and undergraduate-project content | `data/research.ts` |
 | Images, résumés, and thesis PDF | `public/` |
 
 Dependencies and generated output (`node_modules/`, `.next/`, and `out/`) are

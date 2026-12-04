@@ -2,7 +2,7 @@
 
 :root {
   color-scheme: dark;
-  --background: #08090b;
+  --background: #212223;
   --foreground: #f4f4f5;
   --ink: #08090b;
   --surface: #242425d0;
@@ -35,7 +35,7 @@
 
 html[data-theme="light"] {
   color-scheme: light;
-  --background: #fff0d2;
+  --background: #e6d8bd;
   --foreground: #17201d;
   --ink: #f7faf8;
   --surface: #fff0e6;
@@ -102,32 +102,32 @@ button, a { -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: auto; }
 }
 
-/* The landing page has its own flat palette; other routes keep their theme. */
-html:has(main[data-landing-page]) {
+/* Backgrounds use a 10% blend toward white in dark mode and black in light mode. */
+html:has(main[data-landing-page], main[data-research-page]) {
   min-width: 0;
-  --background: #171918;
+  --background: #2e302f;
   --foreground: #eeeee7;
   --paper: #eeeee7;
   --body: #c8cbc3;
   --muted: #a4aaa1;
-  --line: #353b35;
-  --line-strong: #51594f;
+  --line: #494f49;
+  --line-strong: #626a61;
   --accent: #aec8ab;
   --accent-contrast: #171918;
 }
 
-html[data-theme="light"]:has(main[data-landing-page]) {
-  --background: #f7f5ef;
+html[data-theme="light"]:has(main[data-landing-page], main[data-research-page]) {
+  --background: #deddd7;
   --foreground: #252923;
   --paper: #252923;
   --body: #484e45;
-  --muted: #62695e;
-  --line: #dedfd5;
-  --line-strong: #b7beaf;
+  --muted: #585f55;
+  --line: #c8c9c0;
+  --line-strong: #a5ab9e;
   --accent: #355c40;
   --accent-contrast: #ffffff;
 }
 
-body:has(main[data-landing-page]) {
+body:has(main[data-landing-page], main[data-research-page]) {
   background-image: none;
 }

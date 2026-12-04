@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import ExperienceSection from "@/components/ExperienceSection";
+import ProjectDetails, { ProjectDetailsButton } from "@/components/ProjectDetails";
+import TechnologyConveyor from "@/components/TechnologyConveyor";
 import { experiences } from "@/data/experience";
+import { technologies } from "@/data/technologies";
 import styles from "./page.module.css";
 
 export default function Home() {
@@ -30,20 +33,20 @@ export default function Home() {
               Western University
             </p>
             <div className={styles.introLinks}>
-              <a href="/Darwin_Liao_Resume.pdf">Résumé</a>
+              <a href="/Resume_Darwin.pdf">Résumé</a>
               <a href="https://github.com/Sherchi">GitHub</a>
               <a href="mailto:darwinliao@yahoo.ca">Email</a>
             </div>
           </aside>
         </div>
+        <TechnologyConveyor items={technologies} />
       </header>
 
-      <section aria-labelledby="work-heading" className={styles.work}>
+      <section id="work" aria-labelledby="work-heading" className={styles.work}>
         <div className={styles.sectionHeading}>
           <h2 id="work-heading" className={styles.sectionTitle}>
             Selected work
           </h2>
-          <Link href="/projects">All projects</Link>
         </div>
 
         <article className={styles.featured}>
@@ -83,7 +86,7 @@ export default function Home() {
         </article>
 
         <div className={styles.secondaryWork}>
-          <article className={styles.productProject}>
+          <article id="project-intellijoint" className={styles.productProject}>
             <figure className={styles.productFigure}>
               <Image
                 src="/Images/IntellijointViewPic.png"
@@ -105,20 +108,12 @@ export default function Home() {
               Java, and Spring.
             </p>
             <p className={styles.tools}>React / Java / Spring / SQL</p>
-            <Link className={styles.projectLink} href="/projects">
+            <ProjectDetailsButton className={styles.projectLink} projectId="intellijoint">
               About my contribution
-            </Link>
+            </ProjectDetailsButton>
           </article>
 
-          <article className={styles.communityProject}>
-            <p className={styles.projectMeta}>Community project · Frontend & deployment</p>
-            <h3 className={styles.projectTitle}>Project Lumi</h3>
-            <p className={styles.projectDescription}>
-              A website for an Eternal Return community event, bringing together
-              player rankings, creator profiles, and community missions. I worked
-              with developers and event organizers on the frontend, deployment,
-              and backend API integration.
-            </p>
+          <article id="project-lumi" className={styles.communityProject}>
             <figure className={styles.communityFigure}>
               <Image
                 src="/Images/ERWebsite.png"
@@ -132,13 +127,23 @@ export default function Home() {
                 The Coastal Clash event website.
               </figcaption>
             </figure>
+            <p className={styles.projectMeta}>Community project · Frontend & deployment</p>
+            <h3 className={styles.projectTitle}>Project Lumi</h3>
+            <p className={styles.projectDescription}>
+              A website for an Eternal Return community event, bringing together
+              player rankings, creator profiles, and community missions. I worked
+              with developers and event organizers on the frontend, deployment,
+              and backend API integration.
+            </p>
             <p className={styles.tools}>TypeScript / Next.js / Python / AWS EC2</p>
-            <Link className={styles.projectLink} href="/projects">
+            <ProjectDetailsButton className={styles.projectLink} projectId="lumi">
               About the project
-            </Link>
+            </ProjectDetailsButton>
           </article>
         </div>
       </section>
+
+      <ProjectDetails />
 
       <ExperienceSection items={experiences} />
 

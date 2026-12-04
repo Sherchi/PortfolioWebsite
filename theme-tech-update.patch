@@ -1,0 +1,593 @@
+diff --git a/README.md b/README.md
+index 2688b41..261529b 100755
+--- a/README.md
++++ b/README.md
+@@ -49,9 +49,15 @@ an internet connection. Dependency installation also requires npm registry acces
+   links, and three distinct project presentations using the existing images.
+ - Landing-page cards, skill bubbles, hover lifts, and entrance animations removed.
+ - Responsive light and dark themes, with the selected theme saved in the browser.
++- Light-mode backgrounds are blended 10% toward black; dark-mode backgrounds are
++  blended 10% toward white. Borders and muted text are adjusted to suit the palette.
++- A scrolling technology list sits below the home introduction. It supports
++  pausing, a View all layout, and a static list for reduced-motion preferences.
+ - Experience summaries on the landing page, with a See more dialog for each role.
+ - Expanded Experience popups with role background, individual problem/contribution/
+-  result sections, measured scope, and explanations of how each technology was used.
++  result sections and explanations of how each technology was used.
++- Experience popups use a wider desktop layout and a complete technology list
++  below the introduction. Their opening statistics strip has been removed.
+ - Western's entry includes CS3388 (Computer Graphics I) and CS3305 (Operating
+   Systems) teaching assistantships alongside the graduate-research work.
+ - Intellijoint VIEW's About my contribution and Project Lumi's About the project
+@@ -81,6 +87,8 @@ an internet connection. Dependency installation also requires npm registry acces
+ | --- | --- |
+ | Landing-page content and project previews | `app/page.tsx` |
+ | Landing-page layout | `app/page.module.css` |
++| Scrolling technology inventory | `data/technologies.ts` |
++| Technology strip and its controls | `components/TechnologyConveyor.tsx` |
+ | Shared experience content | `data/experience.ts` |
+ | Experience summaries and popup content | `components/ExperienceSection.tsx` |
+ | Detailed experience rendering | `components/ExperienceDetails.tsx` |
+diff --git a/app/globals.css b/app/globals.css
+index b9df374..71d7770 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -2,7 +2,7 @@
+ 
+ :root {
+   color-scheme: dark;
+-  --background: #08090b;
++  --background: #212223;
+   --foreground: #f4f4f5;
+   --ink: #08090b;
+   --surface: #242425d0;
+@@ -35,7 +35,7 @@
+ 
+ html[data-theme="light"] {
+   color-scheme: light;
+-  --background: #fff0d2;
++  --background: #e6d8bd;
+   --foreground: #17201d;
+   --ink: #f7faf8;
+   --surface: #fff0e6;
+@@ -102,28 +102,28 @@ button, a { -webkit-tap-highlight-color: transparent; }
+   html { scroll-behavior: auto; }
+ }
+ 
+-/* Shared flat palette for the landing page and research page. */
++/* Backgrounds use a 10% blend toward white in dark mode and black in light mode. */
+ html:has(main[data-landing-page], main[data-research-page]) {
+   min-width: 0;
+-  --background: #171918;
++  --background: #2e302f;
+   --foreground: #eeeee7;
+   --paper: #eeeee7;
+   --body: #c8cbc3;
+   --muted: #a4aaa1;
+-  --line: #353b35;
+-  --line-strong: #51594f;
++  --line: #494f49;
++  --line-strong: #626a61;
+   --accent: #aec8ab;
+   --accent-contrast: #171918;
+ }
+ 
+ html[data-theme="light"]:has(main[data-landing-page], main[data-research-page]) {
+-  --background: #f7f5ef;
++  --background: #deddd7;
+   --foreground: #252923;
+   --paper: #252923;
+   --body: #484e45;
+-  --muted: #62695e;
+-  --line: #dedfd5;
+-  --line-strong: #b7beaf;
++  --muted: #585f55;
++  --line: #c8c9c0;
++  --line-strong: #a5ab9e;
+   --accent: #355c40;
+   --accent-contrast: #ffffff;
+ }
+diff --git a/app/page.tsx b/app/page.tsx
+index eb396b4..995d6cc 100644
+--- a/app/page.tsx
++++ b/app/page.tsx
+@@ -2,7 +2,9 @@ import Image from "next/image";
+ import Link from "next/link";
+ import ExperienceSection from "@/components/ExperienceSection";
+ import ProjectDetails, { ProjectDetailsButton } from "@/components/ProjectDetails";
++import TechnologyConveyor from "@/components/TechnologyConveyor";
+ import { experiences } from "@/data/experience";
++import { technologies } from "@/data/technologies";
+ import styles from "./page.module.css";
+ 
+ export default function Home() {
+@@ -37,6 +39,7 @@ export default function Home() {
+             </div>
+           </aside>
+         </div>
++        <TechnologyConveyor items={technologies} />
+       </header>
+ 
+       <section id="work" aria-labelledby="work-heading" className={styles.work}>
+diff --git a/components/DetailDialog.tsx b/components/DetailDialog.tsx
+index de44c76..66b72f0 100644
+--- a/components/DetailDialog.tsx
++++ b/components/DetailDialog.tsx
+@@ -9,6 +9,7 @@ type DetailDialogProps = {
+   onClose: () => void;
+   title: string;
+   eyebrow?: string;
++  size?: "default" | "wide";
+   children: ReactNode;
+ };
+ 
+@@ -23,6 +24,7 @@ export default function DetailDialog({
+   onClose,
+   title,
+   eyebrow,
++  size = "default",
+   children,
+ }: DetailDialogProps) {
+   const dialogRef = useRef<HTMLDialogElement>(null);
+@@ -63,6 +65,7 @@ export default function DetailDialog({
+       id={id}
+       ref={dialogRef}
+       className={styles.dialog}
++      data-size={size}
+       aria-labelledby={titleId}
+       onCancel={(event) => {
+         event.preventDefault();
+diff --git a/components/ExperienceDetails.tsx b/components/ExperienceDetails.tsx
+index c4424c9..1e9c605 100644
+--- a/components/ExperienceDetails.tsx
++++ b/components/ExperienceDetails.tsx
+@@ -10,6 +10,7 @@ export default function ExperienceDetails({
+   idPrefix: string;
+ }) {
+   const { details } = entry;
++  const technologies = entry.technologies.split(" / ").map((technology) => technology.trim());
+ 
+   return (
+     <>
+@@ -19,14 +20,14 @@ export default function ExperienceDetails({
+       </p>
+       <p className={styles.detailSummary}>{entry.summary}</p>
+ 
+-      <dl className={styles.highlights}>
+-        {details.highlights.map((highlight) => (
+-          <div key={highlight.label}>
+-            <dt>{highlight.label}</dt>
+-            <dd>{highlight.value}</dd>
+-          </div>
+-        ))}
+-      </dl>
++      <section className={styles.technologySummary} aria-labelledby={idPrefix + "-technology-list"}>
++        <h3 id={idPrefix + "-technology-list"} className={styles.technologySummaryHeading}>
++          Technologies used
++        </h3>
++        <ul className={styles.totalTechnologies}>
++          {technologies.map((technology) => <li key={technology}>{technology}</li>)}
++        </ul>
++      </section>
+ 
+       <section className={styles.detailSection} aria-labelledby={idPrefix + "-background"}>
+         <h3 id={idPrefix + "-background"} className={styles.detailHeading}>
+diff --git a/components/ExperienceSection.tsx b/components/ExperienceSection.tsx
+index aca4ee9..50d5e51 100644
+--- a/components/ExperienceSection.tsx
++++ b/components/ExperienceSection.tsx
+@@ -68,6 +68,7 @@ export default function ExperienceSection({ items }: { items: ExperienceEntry[]
+         onClose={closeDetails}
+         title={selected?.organization ?? "Experience"}
+         eyebrow="Experience"
++        size="wide"
+       >
+         {selected && <ExperienceDetails entry={selected} idPrefix={dialogId} />}
+       </DetailDialog>
+diff --git a/components/README.md b/components/README.md
+index 4b47987..5f92e8f 100644
+--- a/components/README.md
++++ b/components/README.md
+@@ -98,10 +98,12 @@ Give each entry a unique `id` and a short `preview` for the landing-page summary
+ `ExperienceTimeline` remains available as a reusable component.
+ 
+ `ExperienceDetails` renders the expanded popup. Each entry's `details` contains
+-background paragraphs, scope highlights, individual problems and contributions,
+-technology-use explanations, and optional teaching courses and responsibilities.
++background paragraphs, individual problems and contributions, technology-use
++explanations, and optional teaching courses and responsibilities.
+ The existing `contributions` and `technologies` fields remain available for the
+-reusable timeline.
++reusable timeline. The `technologies` string also supplies the complete technology
++list near the top of the popup; separate entries with ` / ` so names such as
++`TCP/IP` stay intact.
+ 
+ Keep course subject descriptions in `teaching.courses[].focus`. Record confirmed
+ TA duties in `teaching.responsibilities` or the individual course's
+@@ -115,6 +117,9 @@ the URL hash selects the active project or experience dialog.
+ `onClose`, `title`, an optional `eyebrow`, and arbitrary children. Both
+ `ExperienceSection` and `ProjectDetails` use it.
+ 
++Set `size="wide"` for the Experience dialog. The default is 46rem wide and the
++wide variant is 52rem; both use the same viewport-based width cap on small screens.
++
+ Edit project details in `data/projectDetails.ts`. Place a `ProjectDetailsButton`
+ where the trigger belongs and render `ProjectDetails` once on the page:
+ 
+@@ -145,6 +150,15 @@ Home and Research use the same plain navigation and flat palette. The
+ `data-landing-page` and `data-research-page` attributes select that shared palette
+ in `app/globals.css`. Neither page uses the template's entrance animation.
+ 
++## Technology conveyor
++
++Edit the labels in `data/technologies.ts`. `TechnologyConveyor` displays one
++accessible list and an aria-hidden duplicate for the continuous CSS loop. Its
++Pause/Resume control preserves the current animation position, while View all
++switches to a wrapped list. Reduced-motion preferences automatically show the
++static layout and hide the animation controls. Styling and animation speed live
++in `styles/TechnologyConveyor.module.css`.
++
+ ## Call to action
+ 
+ ```tsx
+diff --git a/components/TechnologyConveyor.tsx b/components/TechnologyConveyor.tsx
+new file mode 100644
+index 0000000..00f84b6
+--- /dev/null
++++ b/components/TechnologyConveyor.tsx
+@@ -0,0 +1,53 @@
++"use client";
++
++import { useId, useState } from "react";
++import styles from "./styles/TechnologyConveyor.module.css";
++
++export default function TechnologyConveyor({ items }: { items: string[] }) {
++  const [isPaused, setIsPaused] = useState(false);
++  const [showAll, setShowAll] = useState(false);
++  const id = useId();
++
++  return (
++    <section
++      className={styles.section}
++      aria-labelledby={id + "-heading"}
++      data-paused={isPaused}
++      data-expanded={showAll}
++    >
++      <div className={styles.header}>
++        <h2 className={styles.heading} id={id + "-heading"}>Technologies I use</h2>
++        <div className={styles.controls}>
++          {!showAll && (
++            <button
++              type="button"
++              aria-controls={id + "-list"}
++              aria-label={isPaused ? "Resume scrolling technologies" : "Pause scrolling technologies"}
++              onClick={() => setIsPaused((paused) => !paused)}
++            >
++              {isPaused ? "Resume" : "Pause"}
++            </button>
++          )}
++          <button
++            type="button"
++            aria-expanded={showAll}
++            aria-controls={id + "-list"}
++            onClick={() => setShowAll((expanded) => !expanded)}
++          >
++            {showAll ? "Show scrolling list" : "View all"}
++          </button>
++        </div>
++      </div>
++      <div className={styles.viewport} id={id + "-list"}>
++        <div className={styles.track}>
++          <ul className={styles.list}>
++            {items.map((technology) => <li key={technology}>{technology}</li>)}
++          </ul>
++          <ul className={`${styles.list} ${styles.duplicate}`} aria-hidden="true">
++            {items.map((technology) => <li key={technology}>{technology}</li>)}
++          </ul>
++        </div>
++      </div>
++    </section>
++  );
++}
+diff --git a/components/styles/DetailDialog.module.css b/components/styles/DetailDialog.module.css
+index dd8c3e8..cb4ecf0 100644
+--- a/components/styles/DetailDialog.module.css
++++ b/components/styles/DetailDialog.module.css
+@@ -19,6 +19,10 @@
+   flex-direction: column;
+ }
+ 
++.dialog[data-size="wide"] {
++  width: min(52rem, calc(100vw - 2rem));
++}
++
+ .dialog::backdrop {
+   background: rgb(0 0 0 / 0.55);
+ }
+diff --git a/components/styles/ExperienceSection.module.css b/components/styles/ExperienceSection.module.css
+index edd255f..2eb324c 100644
+--- a/components/styles/ExperienceSection.module.css
++++ b/components/styles/ExperienceSection.module.css
+@@ -136,28 +136,27 @@
+   list-style: disc;
+ }
+ 
+-.highlights {
+-  display: grid;
+-  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+-  gap: 1.25rem;
++.technologySummary {
+   margin-top: 1.5rem;
+   padding-block: 1.25rem;
+   border-top: 1px solid var(--line);
+   border-bottom: 1px solid var(--line);
+ }
+ 
+-.highlights dt {
+-  color: var(--muted);
+-  font-size: 0.8125rem;
+-  line-height: 1.5;
++.technologySummaryHeading {
++  font-size: 0.9375rem;
++  font-weight: 600;
+ }
+ 
+-.highlights dd {
+-  margin-top: 0.35rem;
+-  font-family: Georgia, "Times New Roman", serif;
+-  font-size: 2rem;
+-  font-variant-numeric: lining-nums tabular-nums;
+-  line-height: 1.15;
++.totalTechnologies {
++  display: flex;
++  flex-wrap: wrap;
++  gap: 0.35rem 1.25rem;
++  margin: 0.75rem 0 0;
++  padding: 0;
++  color: var(--body);
++  font-size: 0.875rem;
++  list-style: none;
+ }
+ 
+ .detailSection {
+diff --git a/components/styles/TechnologyConveyor.module.css b/components/styles/TechnologyConveyor.module.css
+new file mode 100644
+index 0000000..1a4cdc1
+--- /dev/null
++++ b/components/styles/TechnologyConveyor.module.css
+@@ -0,0 +1,126 @@
++.section {
++  min-width: 0;
++  margin-top: 2.75rem;
++  padding-top: 1rem;
++  border-top: 1px solid var(--line);
++}
++
++.header {
++  display: flex;
++  align-items: center;
++  justify-content: space-between;
++  flex-wrap: wrap;
++  gap: 0.25rem 1.5rem;
++  margin-bottom: 0.75rem;
++}
++
++.heading {
++  color: var(--muted);
++  font-size: 0.875rem;
++  font-weight: 500;
++}
++
++.controls {
++  display: flex;
++  align-items: center;
++  gap: 1.25rem;
++}
++
++.controls button {
++  min-height: 2.75rem;
++  padding: 0.4rem 0;
++  border: 0;
++  background: transparent;
++  color: var(--accent);
++  font: inherit;
++  font-size: 0.8125rem;
++  text-decoration: underline;
++  text-underline-offset: 0.25em;
++  cursor: pointer;
++}
++
++.controls button:hover {
++  color: var(--paper);
++}
++
++.controls button:focus-visible {
++  outline: 2px solid var(--accent);
++  outline-offset: 4px;
++}
++
++.viewport {
++  max-width: 100%;
++  overflow: hidden;
++  mask-image: linear-gradient(to right, transparent, #000 1rem, #000 calc(100% - 1rem), transparent);
++}
++
++.track {
++  display: flex;
++  width: max-content;
++  animation: conveyor 90s linear infinite;
++}
++
++.list {
++  display: flex;
++  flex: 0 0 auto;
++  align-items: center;
++  gap: 2.5rem;
++  margin: 0;
++  padding: 0.4rem 2.5rem 0.4rem 0;
++  color: var(--body);
++  font-size: 1.0625rem;
++  font-weight: 500;
++  list-style: none;
++}
++
++.list li {
++  white-space: nowrap;
++}
++
++.section[data-paused="true"] .track {
++  animation-play-state: paused;
++}
++
++@media (hover: hover) {
++  .viewport:hover .track {
++    animation-play-state: paused;
++  }
++}
++
++.section[data-expanded="true"] .viewport {
++  overflow: visible;
++  mask-image: none;
++}
++
++.section[data-expanded="true"] .track {
++  display: block;
++  width: auto;
++  animation: none;
++}
++
++.section[data-expanded="true"] .list {
++  flex-wrap: wrap;
++  gap: 0.65rem 1.75rem;
++  padding: 0;
++}
++
++.section[data-expanded="true"] .duplicate {
++  display: none;
++}
++
++@keyframes conveyor {
++  to { transform: translateX(-50%); }
++}
++
++@media (max-width: 540px) {
++  .section { margin-top: 2rem; }
++  .list { font-size: 0.9375rem; }
++}
++
++@media (prefers-reduced-motion: reduce) {
++  .controls { display: none; }
++  .viewport { overflow: visible; mask-image: none; }
++  .track { display: block; width: auto; animation: none; }
++  .list { flex-wrap: wrap; gap: 0.65rem 1.75rem; padding: 0; }
++  .duplicate { display: none; }
++}
+diff --git a/data/experience.ts b/data/experience.ts
+index 3cdcf13..9417a2c 100644
+--- a/data/experience.ts
++++ b/data/experience.ts
+@@ -21,7 +21,6 @@ export type ExperienceEntry = Experience & {
+   preview: string;
+   details: {
+     background: string[];
+-    highlights: Array<{ label: string; value: string }>;
+     problems: ExperienceProblem[];
+     technologyUses: Array<{ tools: string; purpose: string }>;
+     teaching?: {
+@@ -58,11 +57,6 @@ export const experiences: ExperienceEntry[] = [
+         "The research addressed that gap with a content-screening step before installation. A major constraint was the scarcity of labelled malicious automotive OTA packages. Instead of relying on a conventional supervised malware dataset, I built a framework that learns normal characteristics from legitimate update files and evaluates suspicious deviations.",
+         "I used real vendor Linux-based IVI contents and Android Automotive OS build outputs. External Linux ELF and Android APK malware, along with deliberately modified benign files, provided evaluation inputs to address the scarcity of real compromised OTA packages.",
+       ],
+-      highlights: [
+-        { value: "2", label: "IVI software environments" },
+-        { value: "298", label: "Features in the main representation" },
+-        { value: "2", label: "Conference papers" },
+-      ],
+       problems: [
+         {
+           id: "ota-data-pipeline",
+@@ -180,7 +174,7 @@ export const experiences: ExperienceEntry[] = [
+       "Added Jest and Spring Test coverage for every ticket, component, and API endpoint I delivered.",
+     ],
+     technologies:
+-      "React / Java / Spring Boot / REST APIs / Jest / Spring Test / AWS / Terraform",
++      "React / JavaScript / Java / Spring Boot / REST APIs / SQL / Jest / Spring Test / AWS / Terraform",
+     accent: "violet",
+     details: {
+       background: [
+@@ -188,12 +182,6 @@ export const experiences: ExperienceEntry[] = [
+         "This combined several software concerns: image-oriented controls needed to behave consistently across different dimensions and scales; shared cases needed controlled access; multiple users could need the same case at once; and the REST API needed protections that could be maintained as the application grew.",
+         "I contributed within an existing product and engineering team. The work ranged from small reusable frontend controls and bug fixes to shared-case functionality, backend protections, and the automated tests needed to support those changes.",
+       ],
+-      highlights: [
+-        { value: "100+", label: "Development tickets delivered" },
+-        { value: "4", label: "Case-sharing permission levels" },
+-        { value: "10", label: "Concurrent users per case supported" },
+-        { value: "40+", label: "REST endpoints covered by request limits" },
+-      ],
+       problems: [
+         {
+           id: "planning-workflows",
+@@ -313,9 +301,6 @@ export const experiences: ExperienceEntry[] = [
+         "Substation protection relays are part of the software-controlled equipment used in electrical-grid protection and monitoring. Their firmware and communications need to be validated across supported device models and software changes, including their interaction with SCADA systems.",
+         "The engineering team had recurring verification procedures and an existing application for testing and report generation. Repeating that work across different relays created an opportunity to reduce manual effort through reusable automation and improve compatibility with the existing test environment.",
+       ],
+-      highlights: [
+-        { value: "370+", label: "Recurring procedures supported by the test/report application" },
+-      ],
+       problems: [
+         {
+           id: "relay-automation",
+diff --git a/data/technologies.ts b/data/technologies.ts
+new file mode 100644
+index 0000000..ee95930
+--- /dev/null
++++ b/data/technologies.ts
+@@ -0,0 +1,47 @@
++// Resume skills and technologies established in the portfolio's project and role details.
++export const technologies = [
++  "React",
++  "TypeScript",
++  "JavaScript",
++  "Next.js",
++  "Java",
++  "Spring Boot",
++  "Python",
++  "PyTorch",
++  "TensorFlow",
++  "scikit-learn",
++  "C",
++  "C++",
++  "C#",
++  ".NET",
++  "Qt",
++  "SQL",
++  "PostgreSQL",
++  "AWS",
++  "Azure",
++  "Terraform",
++  "CI/CD",
++  "Git",
++  "GitHub",
++  "REST APIs",
++  "Jest",
++  "Spring Test",
++  "HTML",
++  "CSS",
++  "NumPy",
++  "pandas",
++  "HDF5",
++  "Captum",
++  "Matplotlib",
++  "Seaborn",
++  "OpenAI API",
++  "Google Vertex AI",
++  "BeautifulSoup",
++  "Word2Vec",
++  "VBA",
++  "Visual Basic",
++  "IEC 61850",
++  "Modbus",
++  "TCP/IP",
++  "SCADA",
++];

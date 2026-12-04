@@ -12,7 +12,7 @@ lives in `Portfolio.tsx`, while the CSS is divided by responsibility under
     eyebrow="Selected projects"
     title="Systems I've designed and built."
     aside="A short page description."
-    actions={[{ href: "/projects", label: "View projects" }]}
+    actions={[{ href: "/#work", label: "View projects" }]}
   />
 </PortfolioPage>
 ```
@@ -86,28 +86,78 @@ Visual variants are `pipeline`, `bars` and `leaderboard`. Use `reverse` to put
 the project description before the visual on desktop, and `alternate` to use the
 alternate section background.
 
-The Projects page uses `ProjectCardGrid`, which places these case studies into a
-responsive three-, two- or one-column card grid. A standalone
-`ProjectCaseStudy` remains wider for the featured home and research sections.
+`ProjectCardGrid` remains available for layouts that need a responsive grid.
+The landing page uses its own open project layout, while the Research page uses
+`ProjectCaseStudy` for the thesis details.
 
 ## Experience timeline
 
-Edit the `experiences` array in `data/experience.ts`. Both the landing-page
-`ExperienceSection` and the original experience route use this shared content.
+Edit the `experiences` array in `data/experience.ts` for the landing-page
+`ExperienceSection` and its popups.
 Give each entry a unique `id` and a short `preview` for the landing-page summary.
-`ExperienceTimeline` handles the original route's layout and contribution lists.
+`ExperienceTimeline` remains available as a reusable component.
+
+`ExperienceDetails` renders the expanded popup. Each entry's `details` contains
+background paragraphs, individual problems and contributions, technology-use
+explanations, and optional teaching courses and responsibilities.
+The existing `contributions` and `technologies` fields remain available for the
+reusable timeline. The `technologies` string also supplies the complete technology
+list near the top of the popup; separate entries with ` / ` so names such as
+`TCP/IP` stay intact.
+
+Keep course subject descriptions in `teaching.courses[].focus`. Record confirmed
+TA duties in `teaching.responsibilities` or the individual course's
+`responsibilities` array, so curriculum descriptions stay distinct from personal
+teaching responsibilities. Do not use in-popup hash links for section navigation:
+the URL hash selects the active project or experience dialog.
 
 ## Detail popups
 
 `DetailDialog` is a controlled component that accepts an `id`, `isOpen`,
-`onClose`, `title`, an optional `eyebrow`, and arbitrary children. Use it for
-future project or experience popups. `ExperienceSection` demonstrates hash-based
-links, browser history, and rendering the selected entry's details.
+`onClose`, `title`, an optional `eyebrow`, and arbitrary children. Both
+`ExperienceSection` and `ProjectDetails` use it.
 
-## Publications and conferences
+Set `size="wide"` for the Experience dialog. The default is 46rem wide and the
+wide variant is 52rem; both use the same viewport-based width cap on small screens.
 
-Add objects to the `publications` or `conferences` arrays in
-`app/research/page.tsx`. `PublicationList` and `ConferenceList` render them.
+Edit project details in `data/projectDetails.ts`. Place a `ProjectDetailsButton`
+where the trigger belongs and render `ProjectDetails` once on the page:
+
+```tsx
+<ProjectDetailsButton projectId="intellijoint" className={styles.projectLink}>
+  About my contribution
+</ProjectDetailsButton>
+<ProjectDetails />
+```
+
+`hooks/useDetailHash.ts` keeps the buttons, project popup, and experience popup
+in sync with the URL. Project links use `/#project-intellijoint` and
+`/#project-lumi`. Close returns to `#work`; Back/Forward and refreshing a project
+link restore the selected details.
+
+## Research page
+
+Edit `data/research.ts` to update the master's thesis, the two conference papers,
+and the undergraduate RAG project. The page's open layouts live in
+`app/research/page.tsx` and `app/research/page.module.css`.
+
+The CASCON paper links to its official conference listing; the CSNet paper links
+to its DOI. The thesis PDF is served from `public/`, and the undergraduate project
+links to its GitHub repository. Change a paper's `href` and `linkLabel` when a new
+publication link becomes available.
+
+Home and Research use the same plain navigation and flat palette. The
+`data-landing-page` and `data-research-page` attributes select that shared palette
+in `app/globals.css`. Neither page uses the template's entrance animation.
+
+## Technology conveyor
+
+Edit the labels in `data/technologies.ts`. `TechnologyConveyor` displays one
+accessible list and an aria-hidden duplicate for the continuous CSS loop. Its
+Pause/Resume control preserves the current animation position, while View all
+switches to a wrapped list. Reduced-motion preferences automatically show the
+static layout and hide the animation controls. Styling and animation speed live
+in `styles/TechnologyConveyor.module.css`.
 
 ## Call to action
 
@@ -130,6 +180,7 @@ The styles are organized as follows:
 - `ExperiencePage.module.css`: professional-experience timeline.
 - `ResearchPage.module.css`: publications, conferences and research areas.
 - `SiteNavigation.module.css`: top navigation and theme toggle.
+- `ProjectDetails.module.css`: project popup content.
 
 Site-wide theme variables, base element rules and light/dark palettes remain in
 `app/globals.css`.

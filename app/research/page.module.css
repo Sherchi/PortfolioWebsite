@@ -1,0 +1,464 @@
+.page {
+  width: min(100% - 3rem, 73.75rem);
+  margin-inline: auto;
+  color: var(--paper);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.page a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.page a:hover {
+  color: var(--paper);
+}
+
+.page a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+.intro {
+  padding-block: clamp(3rem, 6vw, 5.5rem) 4rem;
+}
+
+.kicker {
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 550;
+}
+
+.introLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15rem;
+  align-items: end;
+  gap: 4rem;
+  margin-top: 1.5rem;
+}
+
+.title,
+.studyTitle,
+.sectionTitle,
+.thesisTitle,
+.paperTitle,
+.undergraduateTitle,
+.contactTitle {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 400;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(4rem, 5.5vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+
+.lede {
+  max-width: 42rem;
+  margin-top: 1.75rem;
+  color: var(--body);
+  font-size: clamp(1.125rem, 1.65vw, 1.375rem);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.contents {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding-bottom: 0.2rem;
+  font-size: 0.9375rem;
+}
+
+.contentsLabel {
+  margin-bottom: 0.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.section {
+  padding-block: 1.75rem 3.5rem;
+  border-top: 1px solid var(--line-strong);
+  scroll-margin-top: 2rem;
+}
+
+.sectionLabel,
+.sectionHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.sectionLabel {
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.sectionLabel > :first-child {
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.sectionTitle {
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.sectionMeta {
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.mastersLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.studyTitle {
+  margin-top: 0.6rem;
+  font-size: clamp(2.5rem, 4vw, 3.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+}
+
+.summary,
+.description {
+  margin-top: 1rem;
+  color: var(--body);
+  text-wrap: pretty;
+}
+
+.figure {
+  min-width: 0;
+  margin: 0;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.approaches {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2.5rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.approaches dt {
+  font-weight: 600;
+}
+
+.approaches dd {
+  margin-top: 0.65rem;
+  color: var(--body);
+  font-size: 0.9375rem;
+}
+
+.finding {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr);
+  gap: 1.5rem;
+  margin-top: 2rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.finding > :last-child {
+  max-width: 56rem;
+  color: var(--body);
+}
+
+.thesis {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  padding-top: 1.75rem;
+}
+
+.thesisTitle {
+  max-width: 43rem;
+  margin-top: 0.6rem;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  line-height: 1.4;
+}
+
+.supervisor {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.action {
+  display: inline-block;
+  margin-top: 1rem;
+}
+
+.thesis .action {
+  flex-shrink: 0;
+}
+
+.papers {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paper {
+  display: grid;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
+  gap: 3rem;
+  padding-block: 2.5rem;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 2rem;
+}
+
+.paper:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.paperYear {
+  color: var(--accent);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.paperShortVenue {
+  margin-top: 0.35rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.paperTitle {
+  max-width: 45rem;
+  font-size: clamp(1.5rem, 2.5vw, 2.125rem);
+  line-height: 1.3;
+  letter-spacing: -0.025em;
+}
+
+.authors {
+  margin-top: 0.85rem;
+  color: var(--body);
+  font-size: 0.9375rem;
+}
+
+.venue {
+  max-width: 48rem;
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.paperSummary {
+  max-width: 48rem;
+  margin-top: 1.25rem;
+  color: var(--body);
+}
+
+.undergraduateLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 4rem;
+}
+
+.undergraduateTitle {
+  margin-top: 0.6rem;
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+}
+
+.technologies {
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem 2rem;
+}
+
+.metrics dt {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.metrics dd {
+  margin-top: 0.15rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.25rem, 3.5vw, 3rem);
+  line-height: 1.2;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.workList {
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workList li {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: 1rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.workIndex {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.workList h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.workList p {
+  margin-top: 0.5rem;
+  color: var(--body);
+  font-size: 0.9375rem;
+}
+
+.contact {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-block: 3rem 2rem;
+  border-top: 1px solid var(--line-strong);
+}
+
+.contactTitle {
+  margin-block: 0.6rem 1rem;
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.contact > a {
+  flex-shrink: 0;
+}
+
+@media (max-width: 1000px) {
+  .introLayout {
+    grid-template-columns: minmax(0, 1fr) 13rem;
+    gap: 2rem;
+  }
+
+  .mastersLayout,
+  .undergraduateLayout,
+  .approaches {
+    gap: 2rem;
+  }
+
+  .paper {
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .thesis {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .page {
+    width: calc(100% - 2rem);
+  }
+
+  .intro {
+    padding-block: 3rem;
+  }
+
+  .introLayout,
+  .mastersLayout,
+  .undergraduateLayout,
+  .approaches,
+  .finding {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contents {
+    gap: 0.6rem;
+  }
+
+  .section {
+    padding-bottom: 2.5rem;
+  }
+
+  .sectionLabel {
+    gap: 0.35rem 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .approaches {
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .finding {
+    gap: 0.75rem;
+  }
+
+  .paper {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-block: 2rem;
+  }
+
+  .paperDate {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .paperShortVenue {
+    margin: 0;
+  }
+
+  .contact {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: 2.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .sectionHeading {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+}
