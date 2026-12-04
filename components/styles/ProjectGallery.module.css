@@ -1,0 +1,241 @@
+.gallery {
+  padding-block: 1.25rem 3rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.toolbar,
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.toolbar {
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.hint,
+.position {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.position {
+  min-width: 2.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.control {
+  min-height: 2.75rem;
+  padding: 0.35rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.control:hover:not(:disabled) {
+  color: var(--paper);
+}
+
+.control:disabled {
+  color: var(--muted);
+  opacity: 0.55;
+  cursor: default;
+}
+
+.viewport {
+  position: relative;
+  container-type: inline-size;
+  padding-block: 0.4rem 1.5rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-color: var(--line-strong) var(--background);
+  scrollbar-width: none;
+}
+
+.viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.viewport:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.viewport[data-dragging="true"] {
+  cursor: grabbing;
+  user-select: none;
+}
+
+.track {
+  --project-width: 58cqw;
+  --end-space: 21cqw;
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  width: max-content;
+  margin: 0;
+  /* Include both end spaces in the track's actual scrollable width. */
+  padding: 0 var(--end-space);
+  list-style: none;
+}
+
+.slide {
+  flex: 0 0 var(--project-width);
+  width: var(--project-width);
+  min-width: 0;
+}
+
+.figure {
+  margin: 0;
+}
+
+.media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  cursor: grab;
+  user-select: none;
+}
+
+.viewport[data-dragging="true"] .media {
+  cursor: grabbing;
+}
+
+.image {
+  display: block;
+  width: 116%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transform: translateX(var(--project-pan, -6.89655%));
+}
+
+/* Keep the complete research diagram readable while its panel slides. */
+.media[data-fit="contain"] .image {
+  width: 100%;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+}
+
+.caption {
+  margin-top: 0.75rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+
+.copy {
+  max-width: 39rem;
+  padding-top: 1.75rem;
+  padding-inline: 0.25rem;
+}
+
+.meta {
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 550;
+  line-height: 1.5;
+}
+
+.title {
+  margin-top: 0.5rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.deck {
+  margin-top: 1rem;
+  color: var(--paper);
+  font-size: 1.1875rem;
+  line-height: 1.5;
+}
+
+.description {
+  margin-top: 1rem;
+  color: var(--body);
+  text-wrap: pretty;
+}
+
+.tools {
+  margin-top: 1.25rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.projectLink {
+  display: inline-block;
+  min-height: 2.75rem;
+  margin-top: 1.25rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.projectLink:hover {
+  color: var(--paper);
+}
+
+.control:focus-visible,
+.projectLink:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .track {
+    --project-width: 88cqw;
+    --end-space: 6cqw;
+  }
+
+  .toolbar {
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .hint {
+    max-width: 24rem;
+  }
+
+  .copy {
+    padding-top: 1.25rem;
+  }
+
+  .gallery {
+    padding-bottom: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image {
+    transform: translateX(-6.89655%);
+  }
+}
+

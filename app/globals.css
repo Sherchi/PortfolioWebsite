@@ -131,3 +131,31 @@ html[data-theme="light"]:has(main[data-landing-page], main[data-research-page]) 
 body:has(main[data-landing-page], main[data-research-page]) {
   background-image: none;
 }
+
+:is(main[data-landing-page], main[data-research-page])
+  > :is(header, section, footer) {
+  position: relative;
+  isolation: isolate;
+  --section-background: var(--background);
+}
+
+:is(main[data-landing-page], main[data-research-page])
+  > :nth-child(odd of header, section, footer) {
+  --section-background: color-mix(
+    in srgb,
+    var(--background) 85%,
+    white 15%
+  );
+}
+
+:is(main[data-landing-page], main[data-research-page])
+  > :is(header, section, footer)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--section-background);
+  box-shadow: 0 0 0 100vmax var(--section-background);
+  clip-path: inset(0 -100vmax);
+}
