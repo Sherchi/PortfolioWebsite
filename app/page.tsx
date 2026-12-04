@@ -1,136 +1,157 @@
-import ProjectCaseStudy from "@/components/ProjectCaseStudy";
-import HomePreviewGrid from "@/components/HomePreviewGrid";
-import HomeTechStack from "@/components/HomeTechStack";
-import { otaSentinelHomeSlides } from "@/data/otaSentinelSlides";
-import {
-  NumberedSection,
-  PageHero,
-  PortfolioPage,
-  SplitCta,
-  SummaryList,
-} from "@/components/Portfolio";
-
-const areasOfWork = [
-  {
-    title: "Full-stack development",
-    description:
-      "User-facing features, backend services, APIs, permissions and maintainable production code.",
-  },
-  {
-    title: "Machine learning",
-    description:
-      "Anomaly detection, deep learning, feature engineering and experimental evaluation.",
-  },
-  {
-    title: "Secure systems",
-    description:
-      "Automotive cybersecurity, network security and software systems designed around practical threat models.",
-  },
-];
-
-const technologies = [
-  { label: "Python", mark: "Py" },
-  { label: "TensorFlow", mark: "TF" },
-  { label: "PyTorch", mark: "PT" },
-  { label: "scikit-learn", mark: "SK" },
-  { label: "React", mark: "⚛" },
-  { label: "Java", mark: "Jv" },
-  { label: "Spring", mark: "Sp" },
-  { label: "CUDA", mark: "Cu" },
-  { label: "SQL", mark: "DB" },
-  { label: "AWS", mark: "AWS" },
-];
-
-const previews = [
-  {
-    eyebrow: "Experience",
-    title: "Software development grounded in real product work.",
-    items: [
-      {
-        title: "Intellijoint Surgical",
-        body: "Full-stack development using React, Java and Spring, including application permissions, API protections and collaborative product features.",
-      },
-      {
-        title: "Western University",
-        body: "Graduate research in machine learning, automotive software security and anomaly detection.",
-      },
-    ],
-    link: { href: "/experience", label: "View experience" },
-  },
-  {
-    eyebrow: "Research",
-    title: "Automotive OTA security and anomaly detection.",
-    items: [
-      {
-        title: "OTArmor",
-        body: "Securing Automotive Over-the-Air Updates Against Malware Using Generative Modeling, published at CSNet 2025.",
-      },
-    ],
-    link: { href: "/research", label: "View research and conferences" },
-  },
-];
+import Image from "next/image";
+import Link from "next/link";
+import ExperienceSection from "@/components/ExperienceSection";
+import { experiences } from "@/data/experience";
+import styles from "./page.module.css";
 
 export default function Home() {
   return (
-    <PortfolioPage>
-      <PageHero
-        eyebrow="Software Developer · Ontario, Canada"
-        title="Darwin Liao"
-        aside={
-          <SummaryList
-            items={[
-              { label: "M.Sc. Computer Science", value: "Western University" },
-              {
-                label: "Areas of focus",
-                value: "Full-stack systems, ML, Network Analysis, and cybersecurity",
-              },
-              {
-                label: "Looking for",
-                value: "Early-career software development roles",
-              },
-            ]}
-          />
-        }
-        actions={[
-          { href: "/projects", label: "Explore my work" , muted: true},
-          { href: "/research", label: "Read my research", muted: true },
-        ]}
-      />
+    <main className={styles.page} data-landing-page id="main-content">
+      <header className={styles.intro}>
+        <p className={styles.kicker}>Software developer · Ontario, Canada</p>
 
-      <HomeTechStack items={technologies} />
+        <div className={styles.introLayout}>
+          <div>
+            <h1 className={styles.name}>Darwin Liao</h1>
+            <p className={styles.lede}>
+              I’ve worked on surgical planning software, researched security
+              checks for automotive updates, and helped build a website for an
+              online gaming community.
+            </p>
+          </div>
 
-      <ProjectCaseStudy
-        category="Featured project"
-        number="01"
-        overline="Master's thesis project"
-        title="OTA-Sentinel"
-        description="A pre-installation anomaly-screening framework designed to examine files inside automotive infotainment updates before installation is allowed to proceed."
-        details={[
-          { label: "Problem", value: "Signed updates may still contain suspicious files" },
-          { label: "Approach", value: "Static analysis and unsupervised learning" },
-          { label: "Platforms", value: "Linux-based IVI and Android Automotive" },
-          { label: "Built with", value: "Python, TensorFlow and scikit-learn" },
-        ]}
-        technologies="Python / TensorFlow / scikit-learn / HDF5 / CUDA"
-        action={{ href: "/projects", label: "View the full project", muted: true }}
-        visual={{
-          slides: otaSentinelHomeSlides,
-        }}
-      />
+          <aside className={styles.introAside} aria-label="About me">
+            <p className={styles.availability}>
+              Open to early-career software development roles.
+            </p>
+            <p className={styles.education}>
+              M.Sc. Computer Science
+              <br />
+              Western University
+            </p>
+            <div className={styles.introLinks}>
+              <a href="/Darwin_Liao_Resume.pdf">Résumé</a>
+              <a href="https://github.com/Sherchi">GitHub</a>
+              <a href="mailto:darwinliao@yahoo.ca">Email</a>
+            </div>
+          </aside>
+        </div>
+      </header>
 
-      <NumberedSection
-        eyebrow="Areas of work"
-        title="From application code to research systems."
-        items={areasOfWork}
-      />
+      <section aria-labelledby="work-heading" className={styles.work}>
+        <div className={styles.sectionHeading}>
+          <h2 id="work-heading" className={styles.sectionTitle}>
+            Selected work
+          </h2>
+          <Link href="/projects">All projects</Link>
+        </div>
 
-      <HomePreviewGrid panels={previews} />
+        <article className={styles.featured}>
+          <div className={styles.featuredCopy}>
+            <p className={styles.projectMeta}>Research · Automotive security</p>
+            <h3 className={styles.featuredTitle}>OTA-Sentinel</h3>
+            <p className={styles.projectDeck}>
+              A signed update can still contain suspicious files.
+            </p>
+            <p className={styles.projectDescription}>
+              For my master’s research, I built a framework to screen files inside
+              automotive software updates using static analysis and unsupervised
+              learning. I evaluated it across Linux-based infotainment systems and
+              Android Automotive, including how well models transfer between them.
+            </p>
+            <p className={styles.tools}>
+              Python / TensorFlow / scikit-learn
+            </p>
+            <Link className={styles.projectLink} href="/research">
+              Read the research
+            </Link>
+          </div>
 
-      <SplitCta
-        eyebrow="Contact"
-        title="Interested in working together?"
-        action={{ href: "mailto:darwinliao@yahoo.ca", label: "Send me an email", muted: true }}
-      />
-    </PortfolioPage>
+          <figure className={styles.researchFigure}>
+            <Image
+              src="/projects/ota-sentinel/Pathway.png"
+              alt="Automotive update workflow: an OEM signs the update, the vehicle verifies it, and OTA-Sentinel screens its files before continuing or quarantining them."
+              width={909}
+              height={533}
+              sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1240px) 54vw, 640px"
+              className={styles.image}
+            />
+            <figcaption className={styles.caption}>
+              Where screening fits: after update verification, before installation.
+            </figcaption>
+          </figure>
+        </article>
+
+        <div className={styles.secondaryWork}>
+          <article className={styles.productProject}>
+            <figure className={styles.productFigure}>
+              <Image
+                src="/Images/IntellijointViewPic.png"
+                alt="Intellijoint VIEW showing anatomical landmarks in a surgical planning workflow."
+                width={1329}
+                height={749}
+                sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1240px) 54vw, 640px"
+                className={styles.image}
+              />
+              <figcaption className={styles.caption}>
+                Intellijoint VIEW, a preoperative planning application.
+              </figcaption>
+            </figure>
+            <p className={styles.projectMeta}>Professional work · Medical software</p>
+            <h3 className={styles.projectTitle}>Intellijoint VIEW</h3>
+            <p className={styles.projectDescription}>
+              I worked on case sharing, permissions, concurrent access, and API
+              protections in a surgical planning application built with React,
+              Java, and Spring.
+            </p>
+            <p className={styles.tools}>React / Java / Spring / SQL</p>
+            <Link className={styles.projectLink} href="/projects">
+              About my contribution
+            </Link>
+          </article>
+
+          <article className={styles.communityProject}>
+            <p className={styles.projectMeta}>Community project · Frontend & deployment</p>
+            <h3 className={styles.projectTitle}>Project Lumi</h3>
+            <p className={styles.projectDescription}>
+              A website for an Eternal Return community event, bringing together
+              player rankings, creator profiles, and community missions. I worked
+              with developers and event organizers on the frontend, deployment,
+              and backend API integration.
+            </p>
+            <figure className={styles.communityFigure}>
+              <Image
+                src="/Images/ERWebsite.png"
+                alt="Project Lumi’s Coastal Clash event website, with event information and links to the leaderboard and community activities."
+                width={823}
+                height={720}
+                sizes="(max-width: 760px) calc(100vw - 2rem), (max-width: 1240px) 42vw, 490px"
+                className={styles.communityImage}
+              />
+              <figcaption className={styles.caption}>
+                The Coastal Clash event website.
+              </figcaption>
+            </figure>
+            <p className={styles.tools}>TypeScript / Next.js / Python / AWS EC2</p>
+            <Link className={styles.projectLink} href="/projects">
+              About the project
+            </Link>
+          </article>
+        </div>
+      </section>
+
+      <ExperienceSection items={experiences} />
+
+      <footer className={styles.contact}>
+        <p className={styles.kicker}>Get in touch</p>
+        <div className={styles.contactRow}>
+          <h2 className={styles.contactTitle}>Have a role in mind?</h2>
+          <a className={styles.email} href="mailto:darwinliao@yahoo.ca">
+            darwinliao@yahoo.ca
+          </a>
+        </div>
+        <p className={styles.location}>Based in Ontario, Canada.</p>
+      </footer>
+    </main>
   );
 }

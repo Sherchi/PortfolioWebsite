@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata = {
+export const metadata: Metadata = {
   title: "Darwin Liao | Software Developer",
   description:
     "Software developer specializing in full-stack development, machine learning, cybersecurity, and automotive software security.",

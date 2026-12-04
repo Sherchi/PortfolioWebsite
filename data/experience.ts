@@ -1,22 +1,15 @@
-import ExperienceTimeline, {
-  type Experience,
-} from "@/components/ExperienceTimeline";
-import {
-  PageHero,
-  PortfolioPage,
-  Section,
-  SplitCta,
-} from "@/components/Portfolio";
+import type { Experience } from "@/components/ExperienceTimeline";
 
-export const metadata = {
-  title: "Experience | Darwin Liao",
-  description:
-    "Software development, research and engineering experience from Darwin Liao.",
+export type ExperienceEntry = Experience & {
+  id: string;
+  preview: string;
 };
 
-const experiences: Experience[] = [
+export const experiences: ExperienceEntry[] = [
   {
+    id: "western",
     organization: "Western University",
+    preview: "Automotive software-update security, anomaly detection, and undergraduate teaching.",
     role: "Graduate Researcher and Teaching Assistant",
     period: "2024–2026",
     location: "London, Ontario",
@@ -33,7 +26,9 @@ const experiences: Experience[] = [
     accent: "lime",
   },
   {
+    id: "intellijoint",
     organization: "Intellijoint Surgical",
+    preview: "Case sharing, permissions, concurrent access, and API protections for surgical planning software.",
     role: "Software Developer",
     period: "2022–2023",
     location: "Kitchener, Ontario",
@@ -46,11 +41,13 @@ const experiences: Experience[] = [
       "Introduced API rate-limiting protections to improve service reliability and reduce misuse.",
       "Created and maintained automated tests while collaborating with developers.",
     ],
-    technologies: "React / Java / Spring / REST APIs / SQL ",
+    technologies: "React / Java / Spring / REST APIs / SQL",
     accent: "violet",
   },
   {
+    id: "ge",
     organization: "GE Grid Solutions",
+    preview: "Software validation and failure investigation for electrical-grid systems.",
     role: "Software Validation Developer",
     period: "2019",
     location: "Markham, Ontario",
@@ -66,32 +63,3 @@ const experiences: Experience[] = [
     accent: "amber",
   },
 ];
-
-export default function ExperiencePage() {
-  return (
-    <PortfolioPage>
-      <PageHero
-        eyebrow="Professional experience"
-        title="Building software, investigating problems and communicating solutions."
-        aside="My experience spans from Low-level system testing to high-level application development in safety critical and regulated environments."
-        actions={[
-          {
-            href: "/Darwin_Liao_Resume.pdf",
-            label: "Download résumé",
-            download: true,
-          },
-        ]}
-      />
-
-      <Section>
-        <ExperienceTimeline items={experiences} />
-      </Section>
-
-      <SplitCta
-        eyebrow="Research and publications"
-        title="See the research behind my automotive security work."
-        action={{ href: "/research", label: "View research" }}
-      />
-    </PortfolioPage>
-  );
-}

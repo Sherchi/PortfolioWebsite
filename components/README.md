@@ -51,11 +51,11 @@ standard border, width and vertical spacing.
 
 Available accent names are `lime`, `violet`, `amber` and `blue`.
 
-## Home technology chips
+## Landing page
 
-Edit the `technologies` array in `app/page.tsx` to add or remove the compact
-tool chips. Each item takes a `label` and a short `mark` displayed inside its
-small icon circle.
+The landing page lives in `app/page.tsx` and `app/page.module.css`. It uses open
+project layouts and plain technology text. The older preview and technology-chip
+components remain available for the other page layouts.
 
 ## Project case study
 
@@ -92,9 +92,17 @@ responsive three-, two- or one-column card grid. A standalone
 
 ## Experience timeline
 
-Add another object to the `experiences` array in
-`app/experience/page.tsx`. `ExperienceTimeline` handles numbering, colours,
-layout and contribution lists automatically.
+Edit the `experiences` array in `data/experience.ts`. Both the landing-page
+`ExperienceSection` and the original experience route use this shared content.
+Give each entry a unique `id` and a short `preview` for the landing-page summary.
+`ExperienceTimeline` handles the original route's layout and contribution lists.
+
+## Detail popups
+
+`DetailDialog` is a controlled component that accepts an `id`, `isOpen`,
+`onClose`, `title`, an optional `eyebrow`, and arbitrary children. Use it for
+future project or experience popups. `ExperienceSection` demonstrates hash-based
+links, browser history, and rendering the selected entry's details.
 
 ## Publications and conferences
 

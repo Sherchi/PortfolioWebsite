@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import { usePathname } from "next/navigation";
 
 export default function Template({
   children,
@@ -8,6 +9,11 @@ export default function Template({
   children: React.ReactNode;
 }>) {
   const reduceMotion = useReducedMotion();
+  const pathname = usePathname();
+
+  if (pathname === "/") {
+    return <>{children}</>;
+  }
 
   return (
     <motion.div
