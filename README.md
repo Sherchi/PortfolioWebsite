@@ -46,13 +46,16 @@ an internet connection. Dependency installation also requires npm registry acces
 ## Included changes
 
 - Landing page with open layouts, serif headings, a flat background, plain text
-  links, and three distinct project presentations using the existing images.
+  links, and a draggable gallery of three projects using the existing images.
 - Landing-page cards, skill bubbles, hover lifts, and entrance animations removed.
 - Responsive light and dark themes, with the selected theme saved in the browser.
 - Light-mode backgrounds are blended 10% toward black; dark-mode backgrounds are
   blended 10% toward white. Borders and muted text are adjusted to suit the palette.
 - A scrolling technology list sits below the home introduction. It supports
   pausing, a View all layout, and a static list for reduced-motion preferences.
+- Project gallery with mouse dragging, native touch scrolling, Previous/Next
+  controls, keyboard navigation, and image parallax. Reduced-motion preferences
+  disable parallax and smooth scrolling. Descriptions and detail links stay visible.
 - Experience summaries on the landing page, with a See more dialog for each role.
 - Expanded Experience popups with role background, individual problem/contribution/
   result sections and explanations of how each technology was used.
@@ -85,7 +88,9 @@ an internet connection. Dependency installation also requires npm registry acces
 
 | Content or behavior | File |
 | --- | --- |
-| Landing-page content and project previews | `app/page.tsx` |
+| Landing-page structure | `app/page.tsx` |
+| Project gallery content and image settings | `data/projectPreviews.ts` |
+| Draggable gallery and image parallax | `components/ProjectGallery.tsx` |
 | Landing-page layout | `app/page.module.css` |
 | Scrolling technology inventory | `data/technologies.ts` |
 | Technology strip and its controls | `components/TechnologyConveyor.tsx` |

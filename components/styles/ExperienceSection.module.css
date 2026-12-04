@@ -316,3 +316,23 @@
     gap: 0.25rem;
   }
 }
+
+
+.caseStudy {
+  margin: 0 calc(-1 * var(--detail-gutter));
+  padding: 1.5rem var(--detail-gutter);
+  background: var(--background);
+}
+
+.caseStudy:nth-child(even) {
+  background: color-mix(
+    in srgb,
+    var(--background) 85%,
+    white 15%
+  );
+}
+
+.caseStudy + .caseStudy {
+  margin-top: 0;
+  padding-top: 1.5rem;
+}

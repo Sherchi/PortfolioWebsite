@@ -1,0 +1,164 @@
+diff --git a/components/ProjectGallery.tsx b/components/ProjectGallery.tsx
+index 7abcbb01b93f2cd01003d4c09de7fefd151167b0..94b85be4cb4c0176d300eba36cb8a86525d0856c 100644
+--- a/components/ProjectGallery.tsx
++++ b/components/ProjectGallery.tsx
+@@ -7,6 +7,9 @@ import type { ProjectPreview } from "@/data/projectPreviews";
+ import { ProjectDetailsButton } from "./ProjectDetails";
+ import styles from "./styles/ProjectGallery.module.css";
+ 
++const DRAG_SPEED = 1; // Mouse-to-gallery distance ratio.
++const DRAG_FOLLOW_DELAY_MS = 180; // Larger values give more trailing delay; 0 is immediate.
++
+ function getSlides(viewport: HTMLDivElement) {
+   return Array.from(viewport.querySelectorAll<HTMLLIElement>("[data-project-slide]"));
+ }
+@@ -33,12 +36,14 @@ export default function ProjectGallery({ items }: { items: ProjectPreview[] }) {
+   const hintId = id + "-hint";
+   const viewportRef = useRef<HTMLDivElement>(null);
+   const dragRef = useRef<{ pointerId: number; x: number; left: number } | null>(null);
++  const followRef = useRef({ target: 0, position: 0, time: 0, frame: null as number | null });
+   const [navigation, setNavigation] = useState({ index: 0, previous: false, next: items.length > 1 });
+ 
+   useEffect(() => {
+     const viewport = viewportRef.current;
+     if (!viewport) return;
+ 
++    const follow = followRef.current;
+     const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+     let frame = 0;
+ 
+@@ -88,6 +93,8 @@ export default function ProjectGallery({ items }: { items: ProjectPreview[] }) {
+ 
+     return () => {
+       window.cancelAnimationFrame(frame);
++      if (follow.frame !== null) window.cancelAnimationFrame(follow.frame);
++      follow.frame = null;
+       observer.disconnect();
+       viewport.removeEventListener("scroll", schedule);
+       window.removeEventListener("resize", schedule);
+@@ -95,9 +102,44 @@ export default function ProjectGallery({ items }: { items: ProjectPreview[] }) {
+     };
+   }, [items]);
+ 
++  function stopFollowing() {
++    if (followRef.current.frame !== null) window.cancelAnimationFrame(followRef.current.frame);
++    followRef.current.frame = null;
++  }
++
++  function animateFollow(time: number) {
++    const viewport = viewportRef.current;
++    const follow = followRef.current;
++    if (!viewport) {
++      follow.frame = null;
++      return;
++    }
++
++    const maximum = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
++    const target = Math.max(0, Math.min(follow.target, maximum));
++    const elapsed = Math.max(0, time - follow.time);
++    follow.time = time;
++    // Time-based easing keeps the same feel at different display refresh rates.
++    const amount = 1 - Math.exp(-elapsed / DRAG_FOLLOW_DELAY_MS);
++    follow.position = Math.max(0, Math.min(follow.position, maximum));
++    follow.position += (target - follow.position) * amount;
++
++    const immediate = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
++    if (immediate || Math.abs(target - follow.position) < 0.5) {
++      viewport.scrollTo({ left: target, behavior: "instant" });
++      follow.position = target;
++      follow.frame = null;
++      return;
++    }
++
++    viewport.scrollTo({ left: follow.position, behavior: "instant" });
++    follow.frame = window.requestAnimationFrame(animateFollow);
++  }
++
+   function goTo(index: number) {
+     const viewport = viewportRef.current;
+     if (!viewport) return;
++    stopFollowing();
+     const positions = getPositions(viewport);
+     const target = Math.max(0, Math.min(index, positions.length - 1));
+     viewport.scrollTo({
+@@ -124,10 +166,13 @@ export default function ProjectGallery({ items }: { items: ProjectPreview[] }) {
+   }
+ 
+   function startDrag(event: PointerEvent<HTMLDivElement>) {
++    stopFollowing();
+     // Touch uses native horizontal scrolling, including momentum and vertical page scrolling.
+     if (event.pointerType === "touch" || event.button !== 0 || !event.isPrimary) return;
+     if (!(event.target instanceof Element) || !event.target.closest("[data-project-media]")) return;
+     const viewport = event.currentTarget;
++    // Take over immediately if a navigation-button animation is still running.
++    viewport.scrollTo({ left: viewport.scrollLeft, behavior: "instant" });
+     viewport.focus({ preventScroll: true });
+     viewport.setPointerCapture(event.pointerId);
+     dragRef.current = { pointerId: event.pointerId, x: event.clientX, left: viewport.scrollLeft };
+@@ -139,14 +184,29 @@ export default function ProjectGallery({ items }: { items: ProjectPreview[] }) {
+     if (!drag || drag.pointerId !== event.pointerId) return;
+     event.preventDefault();
+     const viewport = event.currentTarget;
+-    viewport.scrollLeft = Math.max(0, Math.min(
++    const target = Math.max(0, Math.min(
+       viewport.scrollWidth - viewport.clientWidth,
+-      drag.left + drag.x - event.clientX,
++      drag.left + (drag.x - event.clientX) * DRAG_SPEED,
+     ));
++
++    if (DRAG_FOLLOW_DELAY_MS <= 0 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
++      stopFollowing();
++      viewport.scrollTo({ left: target, behavior: "instant" });
++      return;
++    }
++
++    const follow = followRef.current;
++    follow.target = target;
++    if (follow.frame === null) {
++      follow.position = viewport.scrollLeft;
++      follow.time = window.performance.now();
++      follow.frame = window.requestAnimationFrame(animateFollow);
++    }
+   }
+ 
+   function endDrag(event: PointerEvent<HTMLDivElement>) {
+     if (dragRef.current?.pointerId !== event.pointerId) return;
++    if (event.type !== "pointerup") stopFollowing();
+     dragRef.current = null;
+     delete event.currentTarget.dataset.dragging;
+     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+@@ -175,7 +235,7 @@ export default function ProjectGallery({ items }: { items: ProjectPreview[] }) {
+ 
+       <div id={viewportId} ref={viewportRef} className={styles.viewport} tabIndex={0}
+         role="region" aria-roledescription="carousel" aria-label="Selected projects" aria-describedby={hintId}
+-        onKeyDown={handleKeyDown} onPointerDown={startDrag} onPointerMove={moveDrag}
++        onKeyDown={handleKeyDown} onWheel={stopFollowing} onPointerDown={startDrag} onPointerMove={moveDrag}
+         onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
+         <ul className={styles.track}>
+           {items.map((project) => (
+diff --git a/components/README.md b/components/README.md
+index 49c04938acb667a3fc554fdf9cc3a6ab5b77db5e..bc0926904ba34e26c3a8380b3ad216da54658fa1 100644
+--- a/components/README.md
++++ b/components/README.md
+@@ -195,9 +195,19 @@ interaction. The existing project IDs and detail hashes are preserved.
+ The first and last projects stop centred in the viewport; the navigation controls
+ centre each project using the same positions.
+ 
++Mouse dragging eases toward its target and settles after release. At the top of
++`ProjectGallery.tsx`, `DRAG_SPEED` controls the mouse-to-gallery distance ratio
++(default `1`), while `DRAG_FOLLOW_DELAY_MS` controls the trailing delay (default
++`180`; use `0` for immediate movement). Larger delay values feel more floaty.
++New drags, navigation, wheel input and pointer cancellation stop the previous
++follow animation. Touch retains native scrolling and reduced-motion preferences
++use immediate dragging. The easing uses elapsed time rather than a per-frame
++ratio, so it behaves consistently at different display refresh rates.
++
+ Screenshot crops pan inside their frames as the gallery scrolls. The complete
+ OTA-Sentinel diagram uses `fit: "contain"` so its labels remain readable. Resize
+-observers recalculate the navigation state; animation work runs only when scroll
+-or size changes. Reduced-motion preferences disable parallax and smooth scrolling.
++observers recalculate the navigation state; animation work runs when scroll or
++size changes, or while a drag settles. Reduced-motion preferences disable
++parallax and smooth scrolling.
+ No additional dependencies are required. Styles live in
+ `styles/ProjectGallery.module.css`.

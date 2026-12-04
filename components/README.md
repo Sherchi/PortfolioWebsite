@@ -184,3 +184,20 @@ The styles are organized as follows:
 
 Site-wide theme variables, base element rules and light/dark palettes remain in
 `app/globals.css`.
+
+## ProjectGallery
+
+`ProjectGallery` displays the entries in `data/projectPreviews.ts` in a native
+horizontally scrollable list. Visitors can drag the images with a mouse, swipe
+with touch, use Previous/Next, or focus the gallery and press Left/Right or
+Home/End. Text remains selectable, and links and popup buttons keep their normal
+interaction. The existing project IDs and detail hashes are preserved.
+The first and last projects stop centred in the viewport; the navigation controls
+centre each project using the same positions.
+
+Screenshot crops pan inside their frames as the gallery scrolls. The complete
+OTA-Sentinel diagram uses `fit: "contain"` so its labels remain readable. Resize
+observers recalculate the navigation state; animation work runs only when scroll
+or size changes. Reduced-motion preferences disable parallax and smooth scrolling.
+No additional dependencies are required. Styles live in
+`styles/ProjectGallery.module.css`.

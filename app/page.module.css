@@ -97,10 +97,11 @@
 
 .sectionHeading {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: baseline;
   gap: 1rem;
   padding-top: 1.75rem;
+  text-align: center;
 }
 
 .sectionHeading > a {

@@ -94,3 +94,33 @@
     padding: 1.25rem;
   }
 }
+
+.content {
+  --detail-gutter: 2rem;
+}
+
+.content > :is(section, dl) {
+  margin: 0 calc(-1 * var(--detail-gutter));
+  padding: 1.5rem var(--detail-gutter);
+  background: var(--background);
+}
+
+.content > :nth-child(1 of section, dl) {
+  margin-top: 1.5rem;
+}
+
+.content > :nth-child(even of section, dl) {
+  background: color-mix(
+    in srgb,
+    var(--background) 85%,
+    white 15%
+  );
+}
+
+@media (max-width: 540px) {
+  .content {
+    --detail-gutter: 1.25rem;
+  }
+}
+
+
