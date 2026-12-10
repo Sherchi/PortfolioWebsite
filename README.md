@@ -46,7 +46,7 @@ an internet connection. Dependency installation also requires npm registry acces
 ## Included changes
 
 - Landing page with open layouts, serif headings, a flat background, plain text
-  links, and a draggable gallery of three projects using the existing images.
+  links, and a draggable gallery of four projects.
 - Landing-page cards, skill bubbles, hover lifts, and entrance animations removed.
 - Responsive light and dark themes, with the selected theme saved in the browser.
 - Light-mode backgrounds are blended 10% toward black; dark-mode backgrounds are
@@ -65,11 +65,18 @@ an internet connection. Dependency installation also requires npm registry acces
   Systems) teaching assistantships alongside the graduate-research work.
 - Intellijoint VIEW's About my contribution and Project Lumi's About the project
   buttons open project-specific popups using the same reusable dialog.
+- DiscordQuest's About the bot popup covers the game systems, shared guilds,
+  deterministic offline simulation, snapshot persistence, interactive Discord
+  commands, architecture, and automated tests. Its GitHub and Progress Quest
+  links appear directly below the introduction.
+  Its gallery image is an original Progress Quest screenshot; the source credit
+  and license are in `public/projects/discordquest/progress-quest-license.txt`.
 - Reusable `DetailDialog` component with arbitrary detail content, keyboard focus
   handling, Escape and backdrop dismissal, and scroll restoration.
 - Shareable experience URLs: `/#experience-western`,
   `/#experience-intellijoint`, and `/#experience-ge`.
-- Shareable project URLs: `/#project-intellijoint` and `/#project-lumi`.
+- Shareable project URLs: `/#project-intellijoint`, `/#project-discordquest`,
+  and `/#project-lumi`.
 - Navigation includes Home, Experience (`/#experience`), Research
   (`/research/`), and Résumé. Projects are directly on the landing page.
 - The Research page shares the home page's plain header, flat light/dark palette,
