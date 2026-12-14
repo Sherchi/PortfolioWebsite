@@ -131,9 +131,10 @@ where the trigger belongs and render `ProjectDetails` once on the page:
 ```
 
 `hooks/useDetailHash.ts` keeps the buttons, project popup, and experience popup
-in sync with the URL. Project links use `/#project-intellijoint` and
-`/#project-lumi`. Close returns to `#work`; Back/Forward and refreshing a project
-link restore the selected details.
+in sync with the URL. Project links use `/#project-intellijoint`,
+`/#project-discordquest`, and `/#project-lumi`. Project details can include an
+optional image caption and external links below the introduction. Close returns to `#work`;
+Back/Forward and refreshing a project link restore the selected details.
 
 ## Research page
 

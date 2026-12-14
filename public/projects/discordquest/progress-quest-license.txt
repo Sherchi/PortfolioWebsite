@@ -1,0 +1,33 @@
+Progress Quest screenshot
+
+File: progress-quest.png (595 x 386)
+Source: https://commons.wikimedia.org/wiki/File:ProgressQuest_Screenshot.png
+Original image: https://upload.wikimedia.org/wikipedia/commons/e/e5/ProgressQuest_Screenshot.png
+Screenshot by Saucepan, originally uploaded to English Wikipedia on September 26, 2004.
+The screenshot's uploader makes no claim of copyright.
+Progress Quest was created by Eric Fredricksen.
+
+This is an image of the original Progress Quest, used to illustrate the
+inspiration for DiscordQuest. It is not a screenshot of the DiscordQuest bot.
+
+MIT / Expat License (as listed on the source file page)
+
+Copyright (c) Eric Fredricksen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.

@@ -57,6 +57,24 @@ export const projectPreviews: ProjectPreview[] = [
     action: { label: "About my contribution", projectId: "intellijoint" },
   },
   {
+    id: "discordquest",
+    title: "DiscordQuest",
+    category: "Personal project · Discord bot",
+    deck: "An idle adventure for your Discord server.",
+    description:
+      "I built an idle RPG bot as an homage to Progress Quest. Characters automatically fight monsters, collect loot, learn spells, and level up, while each server’s guild works toward shared quests and upgrades. Saved progress catches up between check-ins.",
+    technologies: "TypeScript / Node.js / discord.js",
+    image: {
+      src: "/projects/discordquest/progress-quest.png",
+      alt: "The original Progress Quest interface, showing character stats, equipment, inventory, and automated quest progress—the inspiration for DiscordQuest.",
+      width: 595,
+      height: 386,
+      caption: "The original Progress Quest, the inspiration for DiscordQuest.",
+      fit: "contain",
+    },
+    action: { label: "About the bot", projectId: "discordquest" },
+  },
+  {
     id: "lumi",
     title: "Project Lumi",
     category: "Community project · Frontend & deployment",

@@ -338,6 +338,16 @@ export default function ProjectGallery({
       behavior: "instant",
     });
 
+    if (
+      !event.altKey &&
+      event.target instanceof Element &&
+      event.target.closest(
+        "p, h1, h2, h3, h4, h5, h6, figcaption"
+      )
+    ) {
+      return;
+    }
+
     event.preventDefault();
     viewport.blur();
     viewport.setPointerCapture(event.pointerId);

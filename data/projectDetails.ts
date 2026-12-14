@@ -1,4 +1,4 @@
-export type ProjectId = "intellijoint" | "lumi";
+export type ProjectId = "intellijoint" | "discordquest" | "lumi";
 
 type ProjectDetail = {
   id: ProjectId;
@@ -6,9 +6,10 @@ type ProjectDetail = {
   category: string;
   role: string;
   summary: string;
-  image: { src: string; alt: string; width: number; height: number };
+  image: { src: string; alt: string; width: number; height: number; caption?: string };
   sections: Array<{ title: string; description?: string; items?: string[] }>;
   technologies: string;
+  links?: Array<{ label: string; href: string }>;
 };
 
 export const projectDetails: ProjectDetail[] = [
@@ -42,6 +43,83 @@ export const projectDetails: ProjectDetail[] = [
       },
     ],
     technologies: "React / Java / Spring / REST APIs / SQL / Jest",
+  },
+  {
+    id: "discordquest",
+    title: "DiscordQuest",
+    category: "Personal project · Discord bot",
+    role: "Personal project · TypeScript game engine and Discord bot development",
+    summary:
+      "An idle RPG bot that brings Progress Quest’s automatic adventures and absurd equipment to Discord, with a shared guild for each server. The project combines a TypeScript game simulation, persistent character and guild state, offline catch-up, and interactive Discord commands. Players create a character and check in whenever they like while their adventures contribute to the guild’s progress.",
+    image: {
+      src: "/projects/discordquest/progress-quest.png",
+      alt: "The original Progress Quest interface, showing character stats, equipment, inventory, and automated quest progress—the inspiration for DiscordQuest.",
+      width: 595,
+      height: 386,
+      caption: "The original Progress Quest, created by Eric Fredricksen. Shown as the inspiration for DiscordQuest.",
+    },
+    sections: [
+      {
+        title: "Adapting Progress Quest for Discord",
+        description:
+          "The project adapts Progress Quest’s character creation, progression rules, and game content into a typed TypeScript game layer, then adds multiplayer guild progression and a Discord interface. The aim is a low-maintenance game that gives a server something to build together without requiring constant attention.",
+        items: [
+          "Each player has a separate character in each server, with a chosen name, race, and class, rolled attributes, equipment, inventory, spells, and personal quests.",
+          "The simulation handles combat, loot, inventory capacity, selling items, equipment rewards, spell progression, and leveling automatically.",
+        ],
+      },
+      {
+        title: "Shared guild quests and upgrade projects",
+        description:
+          "Each Discord server becomes a guild, and creating a character joins that guild automatically. Members earn contribution points based on their highest primary attribute and the guild’s level, connecting personal progression to shared goals.",
+        items: [
+          "Guilds work through 100 opening quests before continuing with generated names assembled from templates and word tables. Quest completion raises the guild’s level, and new quest targets scale with it.",
+          "Guild Workshop and Questionable Tavern upgrade projects progress alongside the active quest and record completed ranks. Excess quest progress carries into the next quest.",
+          "Guild pages show the active quest, contribution rate, upgrade projects, member characters, and their cumulative contributions.",
+        ],
+      },
+      {
+        title: "Offline progress and repeatable simulation",
+        description:
+          "Progress is calculated from elapsed time when a command or refresh requests current data. A shared coordinator advances every member and the guild together, including time spent away or while the bot was offline.",
+        items: [
+          "The engine advances to the next character activity, quest completion, or project completion so changes to contribution rates take effect in sequence.",
+          "Each character saves its own random-number generator state, preserving its future outcomes across restarts and differently sized simulation updates.",
+          "Step and time budgets bound long catch-ups. Partial progress is saved so a later request can resume from the last simulated timestamp.",
+        ],
+      },
+      {
+        title: "Persistence and concurrent commands",
+        description:
+          "A repository layer stores each guild and its members together in a versioned JSON snapshot. Per-guild operation queues serialize updates within a single bot process, keeping overlapping commands from overwriting one another’s changes.",
+        items: [
+          "Runtime validation checks loaded and saved state. Corrupt or unsupported saves are reported without replacing the existing data.",
+          "Snapshots are written to a temporary file and renamed into place after a successful operation. Failed operations leave the previous snapshot intact.",
+        ],
+      },
+      {
+        title: "Discord commands and interactive pages",
+        items: [
+          "/create provides race and class autocomplete; /character shows personal progress; /guild shows the shared guild; and /upgrade starts a guild project.",
+          "Character and guild information is split into embeds with Previous, Next, and Refresh buttons. Large inventories and spell lists are divided into pages that fit Discord’s message limits.",
+          "Page navigation reuses the displayed snapshot, while Refresh requests current progress. Controls are tied to the opening user, server, and message, and sessions expire after inactivity.",
+        ],
+      },
+      {
+        title: "Architecture and automated checks",
+        description:
+          "Typed game state, progression logic, service APIs, file storage, and Discord commands and views are separated so the simulation can be exercised without connecting to Discord. Clocks, random seeds, and storage dependencies can be supplied to make tests repeatable.",
+        items: [
+          "Simulation tests compare large and partitioned updates, check independent character random streams, and cover activity and quest completion boundaries.",
+          "Service and interaction tests cover restart recovery, duplicate character creation, concurrent requests, corrupt saves, guild contributions, pagination ownership, and expired controls.",
+        ],
+      },
+    ],
+    technologies: "TypeScript / Node.js / discord.js / JSON persistence / Node.js test runner",
+    links: [
+      { label: "View DiscordQuest on GitHub", href: "https://github.com/Sherchi/DiscordQuest" },
+      { label: "Original Progress Quest", href: "https://progressquest.com/" },
+    ],
   },
   {
     id: "lumi",

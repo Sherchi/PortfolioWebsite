@@ -239,3 +239,22 @@
   }
 }
 
+.viewport {
+  cursor: grab;
+  -webkit-user-select: auto;
+  user-select: auto;
+}
+
+.copy,
+.caption {
+  cursor: text;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.viewport[data-dragging="true"],
+.viewport[data-dragging="true"] * {
+  cursor: grabbing;
+  -webkit-user-select: none;
+  user-select: none;
+}
